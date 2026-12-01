@@ -23,7 +23,7 @@ export async function registerAccountTools(
     "check_quota",
     {
       description:
-        "Check this API key's remaining quota, usage, status, and subscription details",
+        "Check this API key's remaining credits, usage, status, and subscription details",
       inputSchema: CheckQuotaInput,
     },
     async () => {
@@ -53,11 +53,11 @@ export async function registerAccountTools(
             ])
           : [];
         let info = "API Key:\n" + (key.join("\n") || "  (no details)");
-        info += "\n\nQuota:\n" + (quota.join("\n") || "  (no details)");
+        info += "\n\nCredits:\n" + (quota.join("\n") || "  (no details)");
         info += "\n\nSubscription:\n" + (sub.join("\n") || "  None");
         return { content: [{ type: "text", text: info }] };
       } catch (error) {
-        return toolError("checking quota", error);
+        return toolError("checking credits", error);
       }
     },
   );
@@ -77,8 +77,8 @@ export async function registerAccountTools(
           ["Total tokens", count(s.total_tokens)],
           ["Total requests", count(s.total_requests)],
           ["Total spend", usd(s.total_quota_usd, 4)],
-          ["Used quota", usd(s.used_quota_usd, 4)],
-          ["Remaining quota", usd(s.remain_quota_usd, 4)],
+          ["Used credits", usd(s.used_quota_usd, 4)],
+          ["Remaining credits", usd(s.remain_quota_usd, 4)],
         ]);
         const output =
           "Usage Statistics (all time):\n" +
