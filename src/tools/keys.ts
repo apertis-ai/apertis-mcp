@@ -25,7 +25,7 @@ export async function registerKeyTools(
     "list_api_keys",
     {
       description:
-        "Show the API key this server is using: name, masked key, status and quota. The gateway reports only the calling key, never the account's other keys",
+        "Show the API key this server is using: name, masked key, status and credit limit. The gateway reports only the calling key, never the account's other keys",
       inputSchema: ListApiKeysInput,
     },
     async () => {

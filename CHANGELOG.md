@@ -3,6 +3,16 @@
 All notable changes to `@apertis/mcp-server` are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.4.3] — 2026-12-01
+
+### Changed
+
+- **Balance is called credits, not quota.** `check_quota` now prints a
+  `Credits:` section, its description and error label say credits, and
+  `get_usage_stats` prints `Used credits` and `Remaining credits`. The
+  `list_api_keys` description says "credit limit". All amounts are US dollars.
+  The tool name `check_quota` and the gateway field names are unchanged.
+
 ## [0.4.2] — 2026-11-15
 
 ### Fixed

@@ -1,6 +1,6 @@
 # Apertis MCP Server
 
-An MCP server for managing your Apertis AI API Gateway account. Query models, check quota, manage API keys, and get intelligent model recommendations — all from Claude Code, OpenClaw, or any MCP-compatible AI agent.
+An MCP server for managing your Apertis AI API Gateway account. Query models, check credits, manage API keys, and get intelligent model recommendations — all from Claude Code, OpenClaw, or any MCP-compatible AI agent.
 
 ## Quick Start
 
@@ -74,9 +74,9 @@ Add this to your `openclaw.json`:
 | `list_models` | List all available models with optional filtering (free/paid, capability) |
 | `get_model_info` | Get detailed info about a specific model (pricing, context, provider) |
 | `compare_models` | Side-by-side comparison of 2-5 models |
-| `check_quota` | Check this key's remaining quota, usage, status, and subscription |
+| `check_quota` | Check this key's remaining credits, usage, status, and subscription |
 | `get_usage_stats` | Get all-time usage totals (tokens, requests, spend) for this key |
-| `list_api_keys` | Show the API key this server is using: status and quota (the key is masked) |
+| `list_api_keys` | Show the API key this server is using: status and credit limit (the key is masked) |
 | `suggest_model` | Freeform keyword-based model search over the full catalog |
 | `recommend_model` | Get the curated Apertis pick for a task type (`coding`, `long-context`, `fast-chat`, `reasoning`, `vision`) with live pricing |
 | `delegate` | Delegate bulk grunt work (bulk file reads, boilerplate, summarization) to a cheap intern model. Files are read by the coworker, so their content never enters your context — keeps your Claude usage limit intact |
@@ -85,18 +85,18 @@ Add this to your `openclaw.json`:
 
 | Resource | Description |
 |----------|-------------|
-| `apertis://account` | This key's info, remaining quota, and subscription status |
+| `apertis://account` | This key's info, remaining credits, and subscription status |
 | `apertis://models` | Full catalog of available models (cached 5 min) |
 | `apertis://usage/today` | Usage totals for this key |
 
 ## Examples
 
-### Check Your Quota
+### Check Your Credits
 
 ```
-Claude: check my remaining quota
+Claude: check my remaining credits
 MCP: Use the check_quota tool
-→ Shows your account balance, subscription plan, and quota
+→ Shows your account balance, subscription plan, and credits
 ```
 
 ### Find a Model for Your Task
@@ -130,7 +130,7 @@ MCP: Use get_usage_stats
 ```
 Claude: list my API keys
 MCP: Use list_api_keys
-→ Shows this API key with its status and quota (masked for security)
+→ Shows this API key with its status and credit limit (masked for security)
 
 New keys are created in the Apertis dashboard, not through this server.
 ```

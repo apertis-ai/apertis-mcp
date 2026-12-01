@@ -153,7 +153,31 @@ test("check_quota prints gateway fields and never undefined", async () => {
   assert.match(out, /\$12\.50/);
   assert.match(out, /\$3\.25/);
   assert.match(out, /pro/);
+  assert.match(out, /\nCredits:\n/);
+  assert.doesNotMatch(out, /quota/i);
   assert.doesNotMatch(out, /undefined|NaN|Email/);
+});
+
+test("check_quota prints $5.00 remaining and $0.00 used as credits", async () => {
+  fakeFetch(() =>
+    json({
+      success: true,
+      data: { id: 2, name: "k", status: "active", unlimited_quota: false, remain_quota_usd: 5, used_quota_usd: 0 },
+    }),
+  );
+  const h = await tools(registerAccountTools, new ApertisClient("k", "http://gw.test"));
+  const out = (await h.get("check_quota")!({})).content[0].text;
+  assert.match(out, /Credits:\n\s*Remaining: \$5\.00\n\s*Used: \$0\.00/);
+  assert.doesNotMatch(out, /quota/i);
+});
+
+test("get_usage_stats labels say credits", async () => {
+  fakeFetch(() => json({ success: true, data: { used_quota_usd: 1, remain_quota_usd: 2 } }));
+  const h = await tools(registerAccountTools, new ApertisClient("k", "http://gw.test"));
+  const out = (await h.get("get_usage_stats")!({})).content[0].text;
+  assert.match(out, /Used credits: \$1\.0000/);
+  assert.match(out, /Remaining credits: \$2\.0000/);
+  assert.doesNotMatch(out, /quota/i);
 });
 
 test("check_quota omits fields the gateway does not return", async () => {
